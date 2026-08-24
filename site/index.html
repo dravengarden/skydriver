@@ -1,262 +1,338 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content"
-    >
-    <meta
-      name="description"
-      content="Skydriver is an encrypted, verifiable virtual filesystem with direct complete-object transfers across cloud storage providers."
-    >
-    <meta name="theme-color" content="#071126">
-    <meta property="og:title" content="Skydriver — your files take the direct route">
-    <meta
-      property="og:description"
-      content="Encrypted, verifiable storage without putting file bodies through a control-plane proxy."
-    >
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://dravengarden.github.io/skydriver/">
-    <meta
-      property="og:image"
-      content="https://dravengarden.github.io/skydriver/assets/skydriver-mark.png"
-    >
-    <link rel="canonical" href="https://dravengarden.github.io/skydriver/">
-    <link rel="icon" href="assets/skydriver-mark.png" type="image/png">
-    <link rel="stylesheet" href="styles.css">
-    <title>Skydriver — encrypted complete-object VFS</title>
-  </head>
-  <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <head>
+        <meta charset="utf-8" />
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content"
+        />
+        <meta
+            name="description"
+            content="Skydriver is an encrypted, verifiable virtual filesystem with direct complete-object transfers across cloud storage providers."
+        />
+        <meta name="theme-color" content="#f7f1f5" />
+        <meta
+            property="og:title"
+            content="Skydriver — cloud storage, with every byte accounted for"
+        />
+        <meta
+            property="og:description"
+            content="Encrypted, verifiable storage without putting file bodies through a control-plane proxy."
+        />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://dravengarden.github.io/skydriver/" />
+        <meta
+            property="og:image"
+            content="https://dravengarden.github.io/skydriver/assets/skydriver-mark.png"
+        />
+        <link rel="canonical" href="https://dravengarden.github.io/skydriver/" />
+        <link rel="icon" href="assets/skydriver-mark.png" type="image/png" />
+        <link rel="stylesheet" href="styles.css" />
+        <title>Skydriver — encrypted, verifiable cloud storage</title>
+    </head>
+    <body>
+        <a class="skip-link" href="#main">Skip to content</a>
 
-    <header class="site-header">
-      <div class="shell nav-shell">
-        <a class="brand" href="#top" aria-label="Skydriver home">
-          <img src="assets/skydriver-mark.png" alt="" width="42" height="42">
-          <span>Skydriver</span>
-        </a>
-        <nav aria-label="Primary navigation">
-          <a href="#principles">Principles</a>
-          <a href="#architecture">Architecture</a>
-          <a href="#drivers">Drivers</a>
-          <a href="https://github.com/dravengarden/skydriver/blob/main/docs/INDEX.md">Docs</a>
-          <a class="nav-cta" href="https://github.com/dravengarden/skydriver">GitHub</a>
-        </nav>
-      </div>
-    </header>
-
-    <main id="main">
-      <section class="hero" id="top">
-        <div class="sky-grid" aria-hidden="true"></div>
-        <div class="shell hero-layout">
-          <div class="hero-copy">
-            <p class="eyebrow"><span></span> Encrypted complete-object VFS</p>
-            <h1>Your files take the <em>direct route.</em></h1>
-            <p class="hero-lede">
-              Skydriver transfers encrypted payloads directly between clients and
-              storage drivers. The control plane authorizes the journey—never relays
-              the file body.
-            </p>
-            <div class="hero-actions">
-              <a class="button button-primary" href="#start">Start exploring</a>
-              <a class="button button-ghost" href="https://github.com/dravengarden/skydriver">
-                View on GitHub <span aria-hidden="true">↗</span>
-              </a>
+        <header class="site-header">
+            <div class="shell nav-shell">
+                <a class="brand" href="#top" aria-label="Skydriver home">
+                    <img src="assets/skydriver-mark.png" alt="" width="42" height="42" />
+                    <span>Skydriver</span>
+                </a>
+                <nav aria-label="Primary navigation">
+                    <a href="#principles">Principles</a>
+                    <a href="#architecture">Architecture</a>
+                    <a href="#drivers">Drivers</a>
+                    <a href="https://github.com/dravengarden/skydriver/blob/main/docs/INDEX.md"
+                        >Docs</a
+                    >
+                    <a class="nav-cta" href="https://github.com/dravengarden/skydriver">GitHub</a>
+                </nav>
             </div>
-            <dl class="hero-facts" aria-label="Skydriver guarantees">
-              <div><dt>AES-256-GCM</dt><dd>encrypted by default</dd></div>
-              <div><dt>SHA-256</dt><dd>Merkle-verified bytes</dd></div>
-              <div><dt>4</dt><dd>compiled storage drivers</dd></div>
-            </dl>
-          </div>
+        </header>
 
-          <div class="route-map" aria-label="Skydriver direct data path">
-            <div class="route-orbit route-orbit-outer" aria-hidden="true"></div>
-            <div class="route-orbit route-orbit-inner" aria-hidden="true"></div>
-            <div class="route-core">
-              <img src="assets/skydriver-mark.png" alt="Skydriver" width="220" height="220">
+        <main id="main">
+            <section class="hero" id="top">
+                <div class="sky-grid" aria-hidden="true"></div>
+                <div class="shell hero-layout">
+                    <div class="hero-copy">
+                        <p class="eyebrow">
+                            <span></span> Encrypted · verifiable · complete-object
+                        </p>
+                        <h1>Cloud storage, with <em>every byte accounted for.</em></h1>
+                        <p class="hero-lede">
+                            Skydriver gives files a calm, verifiable path across storage providers.
+                            The control plane authorizes each operation while encrypted payloads
+                            travel directly between clients and compiled drivers.
+                        </p>
+                        <div class="hero-actions">
+                            <a class="button button-primary" href="#start">Start exploring</a>
+                            <a
+                                class="button button-ghost"
+                                href="https://github.com/dravengarden/skydriver"
+                            >
+                                View on GitHub <span aria-hidden="true">↗</span>
+                            </a>
+                        </div>
+                        <dl class="hero-facts" aria-label="Skydriver guarantees">
+                            <div>
+                                <dt>AES-256-GCM</dt>
+                                <dd>encrypted by default</dd>
+                            </div>
+                            <div>
+                                <dt>SHA-256</dt>
+                                <dd>Merkle-verified bytes</dd>
+                            </div>
+                            <div>
+                                <dt>4</dt>
+                                <dd>compiled storage drivers</dd>
+                            </div>
+                        </dl>
+                    </div>
+
+                    <div class="route-map" aria-label="Skydriver direct data path">
+                        <div class="route-orbit route-orbit-outer" aria-hidden="true"></div>
+                        <div class="route-orbit route-orbit-inner" aria-hidden="true"></div>
+                        <div class="route-core">
+                            <img
+                                src="assets/skydriver-mark.png"
+                                alt="Skydriver"
+                                width="220"
+                                height="220"
+                            />
+                        </div>
+                        <article class="route-node route-client">
+                            <small>01 · Source</small>
+                            <strong>Client</strong>
+                            <span>hash · encrypt · verify</span>
+                        </article>
+                        <article class="route-node route-driver">
+                            <small>02 · Destination</small>
+                            <strong>Storage driver</strong>
+                            <span>complete provider object</span>
+                        </article>
+                        <article class="route-node route-control">
+                            <small>Authority</small>
+                            <strong>Worker</strong>
+                            <span>metadata · grants · receipts</span>
+                        </article>
+                        <div class="payload-label">payload path · encrypted &amp; direct</div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="statement shell">
+                <p class="section-kicker">The invariant</p>
+                <h2>One file. One complete object. Every cloud.</h2>
+                <p>
+                    Multipart parts, encryption frames, verification blocks, and HTTP ranges remain
+                    private transport units. They never become independently addressable filesystem
+                    objects.
+                </p>
+            </section>
+
+            <section class="principles" id="principles">
+                <div class="shell section-space">
+                    <div class="section-heading">
+                        <p class="section-kicker">Built to fail closed</p>
+                        <h2>Correctness is the product.</h2>
+                        <p>
+                            Every layer has one job, one authority boundary, and an explicit proof
+                            before publication.
+                        </p>
+                    </div>
+
+                    <div class="principle-grid">
+                        <article>
+                            <span>01</span>
+                            <h3>Direct data path</h3>
+                            <p>
+                                Payload bytes move between the client and a compiled driver—not
+                                through the Worker.
+                            </p>
+                            <code>client ⇄ driver</code>
+                        </article>
+                        <article>
+                            <span>02</span>
+                            <h3>Verified end to end</h3>
+                            <p>
+                                Ranges, encoded identity, authenticated frames, length, and
+                                plaintext roots must agree.
+                            </p>
+                            <code>proof → publish</code>
+                        </article>
+                        <article>
+                            <span>03</span>
+                            <h3>Immutable by design</h3>
+                            <p>
+                                Content changes create immutable versions; rename and move remain
+                                metadata-only.
+                            </p>
+                            <code>new bytes → new version</code>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <section class="architecture" id="architecture">
+                <div class="shell architecture-layout">
+                    <div class="architecture-copy">
+                        <p class="section-kicker section-kicker-bright">
+                            Two clear responsibilities
+                        </p>
+                        <h2>A narrow control plane. A canonical client core.</h2>
+                        <p>
+                            The portable Rust kernel owns canonical wire values, Merkle integrity,
+                            encryption, and authenticated catalog closure. It performs no I/O and
+                            knows no provider, database, route, CLI, or UI.
+                        </p>
+                        <a
+                            class="text-link"
+                            href="https://github.com/dravengarden/skydriver/blob/main/docs/architecture.md"
+                        >
+                            Read the architecture <span aria-hidden="true">→</span>
+                        </a>
+                    </div>
+
+                    <div class="component-stack">
+                        <article>
+                            <div><span>01</span><small>Cloudflare</small></div>
+                            <h3>Rust control plane</h3>
+                            <p>
+                                Authorization, D1/R2 orchestration, short-lived grants, optimistic
+                                publication, and operator UI.
+                            </p>
+                        </article>
+                        <article>
+                            <div><span>02</span><small>Native + WASM</small></div>
+                            <h3>Canonical Rust client core</h3>
+                            <p>
+                                Provider-free correctness proofs shared by native clients, the
+                                Worker, CLIs, and acceptance tests.
+                            </p>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <section class="drivers shell section-space" id="drivers">
+                <div class="section-heading drivers-heading">
+                    <p class="section-kicker">Closed, typed registry</p>
+                    <h2>Bring the storage. Keep the contract.</h2>
+                    <p>
+                        Every driver stores one complete encoded object and returns independently
+                        verifiable evidence. Unsupported optimizations fall back safely.
+                    </p>
+                </div>
+
+                <div class="driver-list">
+                    <article>
+                        <span>Local</span><strong>Filesystem</strong
+                        ><small>native complete-object I/O</small>
+                    </article>
+                    <article>
+                        <span>Aliyun</span><strong>Drive Open</strong
+                        ><small>compiled direct-transfer adapter</small>
+                    </article>
+                    <article>
+                        <span>Cloudflare</span><strong>R2</strong
+                        ><small>hosted object storage</small>
+                    </article>
+                    <article>
+                        <span>AWS</span><strong>S3</strong><small>official S3 contract</small>
+                    </article>
+                </div>
+            </section>
+
+            <section class="security-band">
+                <div class="shell security-layout">
+                    <div>
+                        <p class="section-kicker">Encryption is the default</p>
+                        <h2>Keys stay sealed. Authority stays narrow.</h2>
+                    </div>
+                    <ul>
+                        <li>Version-scoped keys and nonce domains</li>
+                        <li>Attenuated subtree capabilities</li>
+                        <li>Atomic local and remote publication</li>
+                        <li>Server-owned fenced garbage collection</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="start shell section-space" id="start">
+                <div class="section-heading">
+                    <p class="section-kicker">Quick start</p>
+                    <h2>Enter the pinned toolchain.</h2>
+                    <p>
+                        One Nix shell supplies Rust, Go, Node, pnpm, Wrangler, and every repository
+                        gate.
+                    </p>
+                </div>
+
+                <div class="terminal" role="region" aria-label="Skydriver quick start commands">
+                    <div class="terminal-bar" aria-hidden="true">
+                        <span></span><span></span><span></span><small>skydriver — bash</small>
+                    </div>
+                    <div class="terminal-body">
+                        <div>
+                            <span>$</span
+                            ><code>git clone https://github.com/dravengarden/skydriver.git</code>
+                        </div>
+                        <div><span>$</span><code>cd skydriver</code></div>
+                        <div><span>$</span><code>nix develop -c just verify-fast</code></div>
+                        <div class="terminal-result"><b>✓</b> correctness gates ready</div>
+                    </div>
+                </div>
+
+                <div class="start-links">
+                    <a href="https://github.com/dravengarden/skydriver/blob/main/docs/INDEX.md">
+                        <span>Documentation</span
+                        ><small>Protocols, architecture, and operations</small
+                        ><b aria-hidden="true">↗</b>
+                    </a>
+                    <a href="https://github.com/dravengarden/skydriver/blob/main/CONTRIBUTING.md">
+                        <span>Contributing</span
+                        ><small>Development workflow and review contract</small
+                        ><b aria-hidden="true">↗</b>
+                    </a>
+                    <a href="https://github.com/dravengarden/skydriver/blob/main/SECURITY.md">
+                        <span>Security</span><small>Private reporting and secret exposure</small
+                        ><b aria-hidden="true">↗</b>
+                    </a>
+                </div>
+            </section>
+
+            <section class="closing">
+                <div class="shell closing-inner">
+                    <img src="assets/skydriver-mark.png" alt="" width="96" height="96" />
+                    <p class="section-kicker section-kicker-bright">
+                        A clear path through cloud storage
+                    </p>
+                    <h2>Authorize narrowly. Transfer directly. Verify completely.</h2>
+                    <a
+                        class="button button-primary"
+                        href="https://github.com/dravengarden/skydriver"
+                    >
+                        Explore Skydriver <span aria-hidden="true">↗</span>
+                    </a>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <div class="shell footer-layout">
+                <a class="brand" href="#top" aria-label="Back to top">
+                    <img src="assets/skydriver-mark.png" alt="" width="38" height="38" />
+                    <span>Skydriver</span>
+                </a>
+                <p>Calm cloud storage. Strict byte-level guarantees.</p>
+                <div>
+                    <a href="https://github.com/dravengarden/skydriver">GitHub</a
+                    ><a href="https://github.com/dravengarden/skydriver/blob/main/LICENSE"
+                        >Apache-2.0</a
+                    >
+                </div>
             </div>
-            <article class="route-node route-client">
-              <small>Source</small>
-              <strong>Client</strong>
-              <span>hash · encrypt · verify</span>
-            </article>
-            <article class="route-node route-driver">
-              <small>Destination</small>
-              <strong>Storage driver</strong>
-              <span>complete provider object</span>
-            </article>
-            <article class="route-node route-control">
-              <small>Control</small>
-              <strong>Worker</strong>
-              <span>metadata · grants · receipts</span>
-            </article>
-            <div class="payload-label">encrypted payload · direct</div>
-          </div>
-        </div>
-      </section>
-
-      <section class="statement shell">
-        <p class="section-kicker">The invariant</p>
-        <h2>One file stays one complete object. Everywhere.</h2>
-        <p>
-          Multipart parts, encryption frames, verification blocks, and HTTP ranges
-          remain private transport units. They never become independently addressable
-          filesystem objects.
-        </p>
-      </section>
-
-      <section class="principles" id="principles">
-        <div class="shell section-space">
-          <div class="section-heading">
-            <p class="section-kicker">Built to fail closed</p>
-            <h2>Correctness is the product.</h2>
-            <p>
-              Every layer has one job, one authority boundary, and an explicit proof
-              before publication.
-            </p>
-          </div>
-
-          <div class="principle-grid">
-            <article>
-              <span>01</span>
-              <h3>Direct data path</h3>
-              <p>Payload bytes move between the client and a compiled driver—not through the Worker.</p>
-              <code>client ⇄ driver</code>
-            </article>
-            <article>
-              <span>02</span>
-              <h3>Verified end to end</h3>
-              <p>Ranges, encoded identity, authenticated frames, length, and plaintext roots must agree.</p>
-              <code>proof → publish</code>
-            </article>
-            <article>
-              <span>03</span>
-              <h3>Immutable by design</h3>
-              <p>Content changes create immutable versions; rename and move remain metadata-only.</p>
-              <code>new bytes → new version</code>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="architecture" id="architecture">
-        <div class="shell architecture-layout">
-          <div class="architecture-copy">
-            <p class="section-kicker section-kicker-bright">Two components</p>
-            <h2>A narrow control plane. A canonical client core.</h2>
-            <p>
-              The portable Rust kernel owns canonical wire values, Merkle integrity,
-              encryption, and authenticated catalog closure. It performs no I/O and
-              knows no provider, database, route, CLI, or UI.
-            </p>
-            <a class="text-link" href="https://github.com/dravengarden/skydriver/blob/main/docs/architecture.md">
-              Read the architecture <span aria-hidden="true">→</span>
-            </a>
-          </div>
-
-          <div class="component-stack">
-            <article>
-              <div><span>01</span><small>Cloudflare</small></div>
-              <h3>Rust control plane</h3>
-              <p>Authorization, D1/R2 orchestration, short-lived grants, optimistic publication, and operator UI.</p>
-            </article>
-            <article>
-              <div><span>02</span><small>Native + WASM</small></div>
-              <h3>Canonical Rust client core</h3>
-              <p>Provider-free correctness proofs shared by native clients, the Worker, CLIs, and acceptance tests.</p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="drivers shell section-space" id="drivers">
-        <div class="section-heading drivers-heading">
-          <p class="section-kicker">Closed, typed registry</p>
-          <h2>Bring the storage. Keep the contract.</h2>
-          <p>
-            Every driver stores one complete encoded object and returns independently
-            verifiable evidence. Unsupported optimizations fall back safely.
-          </p>
-        </div>
-
-        <div class="driver-list">
-          <article><span>Local</span><strong>Filesystem</strong><small>native complete-object I/O</small></article>
-          <article><span>Aliyun</span><strong>Drive Open</strong><small>compiled direct-transfer adapter</small></article>
-          <article><span>Cloudflare</span><strong>R2</strong><small>hosted object storage</small></article>
-          <article><span>AWS</span><strong>S3</strong><small>official S3 contract</small></article>
-        </div>
-      </section>
-
-      <section class="security-band">
-        <div class="shell security-layout">
-          <div>
-            <p class="section-kicker">Encryption is the default</p>
-            <h2>Keys stay sealed. Authority stays narrow.</h2>
-          </div>
-          <ul>
-            <li>Version-scoped keys and nonce domains</li>
-            <li>Attenuated subtree capabilities</li>
-            <li>Atomic local and remote publication</li>
-            <li>Server-owned fenced garbage collection</li>
-          </ul>
-        </div>
-      </section>
-
-      <section class="start shell section-space" id="start">
-        <div class="section-heading">
-          <p class="section-kicker">Quick start</p>
-          <h2>Enter the pinned toolchain.</h2>
-          <p>One Nix shell supplies Rust, Go, Node, pnpm, Wrangler, and every repository gate.</p>
-        </div>
-
-        <div class="terminal" role="region" aria-label="Skydriver quick start commands">
-          <div class="terminal-bar" aria-hidden="true">
-            <span></span><span></span><span></span><small>skydriver — bash</small>
-          </div>
-          <div class="terminal-body">
-            <div><span>$</span><code>git clone https://github.com/dravengarden/skydriver.git</code></div>
-            <div><span>$</span><code>cd skydriver</code></div>
-            <div><span>$</span><code>nix develop -c just verify-fast</code></div>
-            <div class="terminal-result"><b>✓</b> correctness gates ready</div>
-          </div>
-        </div>
-
-        <div class="start-links">
-          <a href="https://github.com/dravengarden/skydriver/blob/main/docs/INDEX.md">
-            <span>Documentation</span><small>Protocols, architecture, and operations</small><b aria-hidden="true">↗</b>
-          </a>
-          <a href="https://github.com/dravengarden/skydriver/blob/main/CONTRIBUTING.md">
-            <span>Contributing</span><small>Development workflow and review contract</small><b aria-hidden="true">↗</b>
-          </a>
-          <a href="https://github.com/dravengarden/skydriver/blob/main/SECURITY.md">
-            <span>Security</span><small>Private reporting and secret exposure</small><b aria-hidden="true">↗</b>
-          </a>
-        </div>
-      </section>
-
-      <section class="closing">
-        <div class="shell closing-inner">
-          <img src="assets/skydriver-mark.png" alt="" width="96" height="96">
-          <p class="section-kicker section-kicker-bright">One direct route</p>
-          <h2>Authorize metadata. Transfer bytes. Verify everything.</h2>
-          <a class="button button-primary" href="https://github.com/dravengarden/skydriver">
-            Explore Skydriver <span aria-hidden="true">↗</span>
-          </a>
-        </div>
-      </section>
-    </main>
-
-    <footer>
-      <div class="shell footer-layout">
-        <a class="brand" href="#top" aria-label="Back to top">
-          <img src="assets/skydriver-mark.png" alt="" width="38" height="38">
-          <span>Skydriver</span>
-        </a>
-        <p>Encrypted complete objects. Direct verified transfers.</p>
-        <div><a href="https://github.com/dravengarden/skydriver">GitHub</a><a href="https://github.com/dravengarden/skydriver/blob/main/LICENSE">Apache-2.0</a></div>
-      </div>
-    </footer>
-  </body>
+        </footer>
+    </body>
 </html>

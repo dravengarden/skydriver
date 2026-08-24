@@ -1,7 +1,7 @@
 <div align="center">
   <img src="assets/branding/skydriver-mark.png" alt="Skydriver logo" width="144" height="144">
   <h1>Skydriver</h1>
-  <p><strong>Encrypted, verifiable storage—without putting your file bodies through a control-plane proxy.</strong></p>
+  <p><strong>Encrypted, verifiable cloud storage—with every byte taking the direct path.</strong></p>
   <p>
     <a href="https://dravengarden.github.io/skydriver/">Website</a> ·
     <a href="docs/INDEX.md">Documentation</a> ·
