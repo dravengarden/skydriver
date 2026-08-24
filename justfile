@@ -32,6 +32,9 @@ dependencies:
 secrets-check:
     gitleaks dir . --config gitleaks.toml --redact --no-banner
 
+site-check:
+    bash scripts/check-site.sh
+
 test:
     bash tests/architecture-boundaries.sh
     control-plane/tests/schema-retirement.sh
@@ -75,7 +78,7 @@ test-fast:
     cargo nextest run --workspace --all-features --locked
 
 # Fast deterministic inner loop; excludes Worker protocol scripts and dry-run deploy builds.
-verify-fast: toolchain-check check-format
+verify-fast: toolchain-check check-format site-check
     cargo clippy --workspace --all-targets --all-features --locked -- -D warnings
     cargo nextest run --workspace --all-features --locked
     pnpm --filter @skydriver/web check
@@ -155,4 +158,4 @@ check-r2-prod:
     env -u CLOUDFLARE_API_TOKEN -u CLOUDFLARE_TOKEN_FACTORY_API_TOKEN -u SKYDRIVER_OPERATOR_CREDENTIAL -u SKYDRIVER_VFS_TOKEN cargo build -p skydriver-cli --bin skydriverctl --locked
     node control-plane/scripts/provision-default-r2.mjs prod --check
 
-verify: toolchain-check check-format lint dependencies secrets-check build test
+verify: toolchain-check check-format lint dependencies secrets-check site-check build test

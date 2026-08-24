@@ -20,7 +20,7 @@ test("orchestrates validated enablement and empty-root placement without forward
         const accountId = new URL(endpoint).hostname.split(".")[0];
         const stateFile = path.join(stateDirectory, "state.json");
         const logFile = path.join(stateDirectory, "calls.jsonl");
-        const fakeSkydriverctl = path.join(stateDirectory, "skydriverctl");
+        const fakeSkydriverctl = path.join(stateDirectory, "skydriverctl.mjs");
         fs.writeFileSync(
             stateFile,
             JSON.stringify({ enabled: false, revision: 1, placementRevision: 1, placements: [] }),

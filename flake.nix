@@ -102,6 +102,7 @@
             git
             jq
             ripgrep
+            sqlite
           ];
 
           shellHook = ''

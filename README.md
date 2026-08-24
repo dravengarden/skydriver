@@ -1,171 +1,200 @@
-# Skydriver
+<div align="center">
+  <img src="assets/branding/skydriver-mark.png" alt="Skydriver logo" width="144" height="144">
+  <h1>Skydriver</h1>
+  <p><strong>Encrypted, verifiable storage—without putting your file bodies through a control-plane proxy.</strong></p>
+  <p>
+    <a href="https://dravengarden.github.io/skydriver/">Website</a> ·
+    <a href="docs/INDEX.md">Documentation</a> ·
+    <a href="docs/architecture.md">Architecture</a> ·
+    <a href="CONTRIBUTING.md">Contributing</a> ·
+    <a href="SECURITY.md">Security</a>
+  </p>
+</div>
 
-Skydriver is an encrypted, content-addressed virtual filesystem for complete
-objects. Files remain whole at every storage provider: Skydriver does not
-split, pack, merge, stripe, or expose provider-internal parts as user files.
+Skydriver is a secure virtual filesystem for moving complete files across
+cloud storage providers. A Rust control plane authorizes and coordinates each
+operation; payload bytes travel directly between the client and a compiled
+storage driver.
 
-The project provides a Rust client and CLI, a Rust Cloudflare control plane, a
-strict operator CLI, and a browser console. Payload bytes move directly
-between the client and the selected storage driver; the control plane stores
-metadata and coordinates authorization, publication, leases, and cleanup.
+Every upload, download, and synchronization is authenticated end to end with
+immutable versions, AES-256-GCM framing, SHA-256 Merkle identity, bounded
+recovery, and fail-closed publication rules.
 
-> Status: active development. The wire formats and requirements are versioned,
-> but interfaces may still change between releases. Read the protocol
-> documentation before using a deployment for important data.
+> [!IMPORTANT]
+> Skydriver is under active development. Protocol and deployment changes are
+> documented, tested, and versioned, but compatibility guarantees should be
+> evaluated before production adoption.
 
-## Highlights
+## Why Skydriver
 
-- end-to-end integrity using SHA-256 Merkle roots and fixed verification blocks;
-- authenticated encryption by default with directory key epochs and immutable
-  file identities;
-- atomic, no-replace publication with complete provider readback;
-- resumable and bounded-concurrency transfer pipelines;
-- optimistic metadata revisions and durable idempotency receipts;
-- attenuated, revocable VFS tokens with directory and driver scope;
-- local filesystem, Aliyun Drive Open, Cloudflare R2, and AWS S3 drivers; and
-- a provider-free Rust correctness core shared by native clients and Worker
-  WASM.
+| Principle | Contract |
+|---|---|
+| Direct data path | File bodies move between clients and storage drivers; the Worker never relays payload bytes. |
+| Complete objects | One input file remains one complete provider object at every location. |
+| Verifiable bytes | Downloads verify ranges, encoded identity, authenticated decryption, plaintext length, and the final Merkle root. |
+| Immutable history | Every content change creates a new immutable version; publication moves metadata pointers atomically. |
+| Provider-neutral core | Canonical integrity, crypto, and catalog proofs live in a portable, I/O-free Rust kernel. |
+| Bounded recovery | Transfers resume from integrity-protected journals without persisting payload bytes or credentials. |
 
 ## Architecture
 
+Skydriver has exactly two product components:
+
+1. a Rust control plane on Cloudflare Workers, D1, and R2, with a React
+   operator console; and
+2. a canonical Rust client core used by the filesystem CLI, management CLI,
+   applications, and native/WASM acceptance tests.
+
 ```text
-skydriver client / CLI ────────► storage driver
-          │                         (complete objects)
-          │ metadata, grants,
-          │ receipts, leases
-          ▼
-   Cloudflare control plane ───► D1 + R2 metadata
-          │
-          └────────────────────► browser console / skydriverctl
+                           metadata · grants · receipts
+                     ┌─────────────────────────────────┐
+                     │                                 ▼
+┌──────────────┐     │                         ┌───────────────────┐
+│   Skydriver  │─────┘                         │ Rust control plane│
+│ client / SDK │                               │ Workers · D1 · R2│
+└──────┬───────┘                               └───────────────────┘
+       │
+       │ encrypted complete-object payload · direct transfer
+       ▼
+┌──────────────────────────────────────────────────────────────────┐
+│ Local filesystem · Aliyun Drive Open · Cloudflare R2 · AWS S3   │
+└──────────────────────────────────────────────────────────────────┘
 ```
 
-The main components are:
+The portable `skydriver-sdk-core` is the correctness kernel. It has no
+filesystem, network, async-runtime, database, provider, CLI, or UI dependency.
+Transport orchestration belongs to `skydriver-client`; authorization and
+transaction orchestration belong to the Worker.
 
-- `crates/skydriver-sdk-core`: portable canonical, integrity, crypto, catalog,
-  and acceptance primitives;
-- `crates/skydriver-client`: native I/O, transfer, recovery, and publication;
-- `crates/skydriver-cli`: the `skydriver` filesystem CLI and `skydriverctl`
-  management CLI;
-- `control-plane`: the Rust Worker and D1/R2 protocol implementation;
-- `web`: the React and MUI browser console; and
-- `driver`, `transfer/journal`, and `vfs`: small Go conformance oracles.
+Read [`docs/requirements.md`](docs/requirements.md) for the normative product
+contract and [`docs/architecture.md`](docs/architecture.md) for the complete
+architecture map.
 
-The control plane never relays payload bodies. Provider credentials and VFS
-keys remain server-side or in the deployment secret store; clients receive
-only short-lived, scoped grants.
+## Storage drivers
+
+All product drivers are compiled Rust adapters selected through a closed,
+typed registry. Server data can select a supported adapter version but cannot
+load executable code.
+
+| Driver | Direct transfer | Complete-object contract |
+|---|---:|---:|
+| Local filesystem | Yes | Yes |
+| Aliyun Drive Open | Yes | Yes |
+| Cloudflare R2 | Yes | Yes |
+| AWS S3 | Yes | Yes |
+
+Capability gaps produce explicit, correctness-preserving fallbacks. They never
+weaken verification or turn partial transport units into VFS objects.
 
 ## Quick start
 
 ### Requirements
 
-- Nix with flakes enabled;
-- Git;
-- a Unix-like environment for the shell and protocol tests; and
-- Node, pnpm, Rust, and Go supplied by the repository's development shell.
+- Git
+- Nix with flakes enabled
 
-### Build and verify
+Enter the pinned development environment and run the fast deterministic gate:
 
 ```bash
 git clone https://github.com/dravengarden/skydriver.git
 cd skydriver
-nix develop -c just verify
-```
-
-For a faster local loop:
-
-```bash
 nix develop -c just verify-fast
 ```
 
-The checked-in Wrangler configuration is local-safe and uses reserved example
-values for remote profiles. For local Worker development, copy the ignored
-vars file and replace every placeholder with a locally generated value:
+Build the filesystem and operator CLIs:
 
 ```bash
-cp control-plane/.dev.vars.example control-plane/.dev.vars
-chmod 600 control-plane/.dev.vars
+nix build
+./result/bin/skydriver --help
+./result/bin/skydriverctl --help
 ```
 
-Never commit either `.dev.vars` or `.env`. Both are ignored by Git.
+The default package contains both binaries:
 
-## CLI usage
+- `skydriver` — filesystem-like list, stat, mkdir, put, get, sync, remove,
+  and rename operations;
+- `skydriverctl` — JSON-first operator configuration and diagnostics using the
+  same authoritative server validation contract as the web console.
 
-The native CLI reads the control-plane URL and bearer token from the environment
-so secrets do not enter process arguments:
+## CLI example
+
+Filesystem operations require a control-plane URL and an attenuated VFS token:
 
 ```bash
-export SKYDRIVER_CONTROL_URL='https://your-control-plane.example'
-export SKYDRIVER_VFS_TOKEN='<short-lived scoped token>'
+export SKYDRIVER_CONTROL_URL='https://skydriver.example'
+export SKYDRIVER_VFS_TOKEN='<attenuated bearer token>'
 
-skydriver list /
-skydriver mkdir /releases --idempotency-key release-dir-v1
 skydriver put ./release.tar.zst /releases/release.tar.zst \
-  --idempotency-key release-v1
+  --idempotency-key release-2026-08-24
+
 skydriver get /releases/release.tar.zst ./release.tar.zst
-skydriver rename /releases/release.tar.zst /releases/latest.tar.zst \
-  --idempotency-key release-latest-v1
+
+skydriver sync /releases ./local-releases \
+  --maximum-concurrency 4 \
+  --maximum-file-concurrency 4
 ```
 
-The management CLI exposes the same validated mutations as the browser UI:
+Never place tokens or provider credentials in command arguments, source,
+fixtures, logs, or commit messages. Follow the secret-input contracts in the
+operator documentation.
 
-```bash
-export SKYDRIVER_OPERATOR_ACCOUNT='operator@example'
-export SKYDRIVER_OPERATOR_CREDENTIAL='<short-lived operator credential>'
+## Repository layout
 
-skydriverctl snapshot
-skydriverctl metrics global all
-skydriverctl watch --after 0 --limit 100
-skydriverctl vfs acl show /releases
+```text
+crates/skydriver-sdk-core/          portable integrity, crypto, and catalog kernel
+crates/skydriver-driver-contract/   shared typed driver vocabulary
+crates/skydriver-client/            native I/O, transfer, recovery, and publication
+crates/skydriver-cli/               skydriver and skydriverctl binaries
+crates/skydriver-metadata-cache/    bounded local metadata acceleration
+
+control-plane/                      Rust Worker, D1 migrations, scripts, and tests
+web/                                React operator console
+
+docs/                               normative contracts and architecture
+tests/                              architecture and integration gates
+testdata/                           language-neutral golden vectors
+
+driver/ · transfer/ · vfs/          narrow Go conformance oracles
+site/                               zero-dependency project website
 ```
 
-Provider credentials must come from an owner-private file or an equivalent
-non-argv channel. They are never returned by the control plane.
+Rust is the only product implementation. The retained Go packages are
+conformance oracles; architecture tests prevent them from becoming a second
+SDK or CLI.
 
-## Configuration and deployment
+## Verification
 
-Cloudflare deployment is intentionally separate from the public source tree's
-defaults. Copy the checked-in Wrangler profile into a deployment-owned file,
-replace the `.example` domains and placeholder resource IDs, then select it
-with `SKYDRIVER_WRANGLER_CONFIG`. Keep D1, R2, Worker, and secret identities
-separate between environments.
+The Nix shell pins Rust, Go, Node, pnpm, Wrangler, security, formatting, and
+test tooling.
 
-See [Cloudflare deployment](docs/cloudflare.md) for resource configuration,
-secret handling, migration, release, audit, and opt-in live acceptance. The
-control plane's [requirements](docs/requirements.md) are normative.
+| Command | Purpose |
+|---|---|
+| `just verify-fast` | Format, Clippy, nextest, web checks, and architecture boundaries |
+| `just verify` | Full authoritative repository gate |
+| `just test` | Protocol, Worker, Rust, Go, and web tests |
+| `just dependencies` | License, advisory, ban, and unused-dependency checks |
+| `just secrets-check` | Scan the repository with Gitleaks |
+| `just performance-acceptance` | Deterministic scaling acceptance with measured output |
+| `just site-check` | Validate website files and local references |
 
-## Documentation
-
-- [Requirements](docs/requirements.md)
-- [VFS V2 protocol](docs/vfs-v2.md)
-- [Management plane](docs/management-plane-v1.md)
-- [VFS authorization](docs/vfs-authorization-v1.md)
-- [Driver SPI](docs/driver-spi.md)
-- [SDK core](docs/sdk-core.md)
-- [Rust client boundary](docs/rust-client-migration.md)
-- [Cloudflare deployment](docs/cloudflare.md)
-- [Transfer performance methodology](docs/transfer-performance-observations.md)
+Live-provider tests are opt-in and require an explicit endpoint plus a
+short-lived test token. No deployment URL or credential is embedded in their
+defaults.
 
 ## Security
 
-Skydriver handles encryption keys, provider credentials, bearer tokens, and
-filesystem metadata. Please read [SECURITY.md](SECURITY.md) before reporting a
-security issue.
-
-The project policy is simple: secrets and credentials must never enter Git,
-logs, command arguments, browser storage, test artifacts, or API responses.
-Use placeholders in examples and short-lived credentials for acceptance tests.
+Please report vulnerabilities privately through a
+[GitHub security advisory](https://github.com/dravengarden/skydriver/security/advisories/new).
+Do not open a public issue for an unpatched vulnerability. See
+[`SECURITY.md`](SECURITY.md) for the reporting and secret-exposure procedure.
 
 ## Contributing
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md), then run the repository gate from the
-pinned shell:
+Focused contributions are welcome. Preserve the complete-object and
+fail-closed correctness contracts, update normative documentation with wire
+changes, and include focused regression coverage.
 
-```bash
-nix develop -c just verify
-```
-
-Changes to wire formats, migrations, cryptographic domains, or authorization
-rules must update the relevant normative documentation and regression tests.
+See [`CONTRIBUTING.md`](CONTRIBUTING.md) before submitting a change.
 
 ## License
 
