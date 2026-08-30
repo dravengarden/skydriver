@@ -9,7 +9,7 @@
     --sun-deep: #dcaeab;
     --ink: #17141d;
     --ink-soft: #514957;
-    --ink-muted: #776d7b;
+    --ink-muted: #716674;
     --line: rgba(98, 87, 101, 0.18);
     --line-strong: rgba(98, 87, 101, 0.3);
     --white: #ffffff;
@@ -38,6 +38,7 @@
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 100px;
 }
 
 body {
@@ -70,6 +71,11 @@ a {
 button,
 a {
     -webkit-tap-highlight-color: transparent;
+}
+
+:where(a, button):focus-visible {
+    outline: 3px solid var(--cloud-dark);
+    outline-offset: 4px;
 }
 
 .shell {
@@ -162,6 +168,7 @@ nav a:hover {
     opacity: 0.32;
     background-image: radial-gradient(rgba(98, 87, 101, 0.22) 1px, transparent 1px);
     background-size: 48px 48px;
+    -webkit-mask-image: linear-gradient(to bottom, black 20%, transparent 90%);
     mask-image: linear-gradient(to bottom, black 20%, transparent 90%);
 }
 
@@ -205,6 +212,11 @@ nav a:hover {
     letter-spacing: -0.068em;
 }
 
+.hero h1 > span {
+    display: block;
+    text-wrap: balance;
+}
+
 .hero h1 em {
     display: block;
     color: var(--cloud-dark);
@@ -212,6 +224,7 @@ nav a:hover {
     font-size: 0.92em;
     font-weight: 500;
     letter-spacing: -0.055em;
+    text-wrap: balance;
 }
 
 .hero-lede {
@@ -1033,6 +1046,7 @@ footer {
     }
 
     .nav-cta {
+        min-height: 44px;
         padding: 9px 16px;
     }
 
@@ -1093,56 +1107,76 @@ footer {
     }
 
     .route-map {
-        min-height: 500px;
-        margin-top: 16px;
+        min-height: clamp(510px, calc(457px + 13.5vw), 560px);
+        margin-top: 24px;
     }
 
     .route-map::before {
-        inset: 32px 0;
+        inset: 30px 0 22px;
     }
 
     .route-orbit-outer {
-        inset: 74px 16px 66px;
+        inset: 72px 14px 58px;
     }
 
     .route-orbit-inner {
-        inset: 126px 68px 118px;
+        inset: 126px 62px 110px;
     }
 
     .route-core {
-        top: 148px;
-        width: 194px;
-        padding: 10px;
-        border-radius: 30px;
+        top: 50%;
+        width: clamp(144px, 40vw, 220px);
+        aspect-ratio: 1;
+        padding: 0;
+        border-radius: 50%;
+        box-shadow: 0 22px 52px rgba(76, 61, 79, 0.13);
+        transform: translate(-50%, -50%);
     }
 
     .route-core img {
-        border-radius: 23px;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 50%;
+        transform: scale(1.04);
     }
 
     .route-node {
-        width: 158px;
-        padding: 14px 15px;
+        width: clamp(138px, 42vw, 188px);
+        padding: 14px;
+    }
+
+    .route-node strong {
+        font-size: 16px;
+    }
+
+    .route-node small {
+        font-size: 9px;
+        letter-spacing: 0.1em;
+    }
+
+    .route-node span {
+        line-height: 1.5;
     }
 
     .route-client {
-        top: 47px;
-        left: 2px;
+        top: 42px;
+        left: 0;
     }
 
     .route-control {
-        top: 66px;
-        right: 2px;
+        top: 56px;
+        right: 0;
     }
 
     .route-driver {
-        right: 4px;
-        bottom: 34px;
+        right: 0;
+        bottom: 20px;
     }
 
     .payload-label {
-        bottom: 57px;
-        left: 3px;
+        bottom: 54px;
+        left: 0;
         max-width: 150px;
         white-space: normal;
     }
@@ -1167,7 +1201,7 @@ footer {
     .architecture h2,
     .security-band h2,
     .closing h2 {
-        font-size: 42px;
+        font-size: clamp(36px, 10.8vw, 42px);
     }
 
     .section-space {
@@ -1186,10 +1220,15 @@ footer {
 
     .principle-grid article {
         min-height: auto;
+        padding: 30px;
     }
 
     .principle-grid p {
         min-height: auto;
+    }
+
+    .principle-grid h3 {
+        margin-top: 36px;
     }
 
     .architecture-layout {
@@ -1226,7 +1265,18 @@ footer {
 
     .terminal-body {
         padding: 24px 20px;
+        overflow-x: hidden;
         font-size: 11px;
+    }
+
+    .terminal-body > div {
+        align-items: flex-start;
+        min-width: 0;
+    }
+
+    .terminal-body code {
+        white-space: normal;
+        overflow-wrap: anywhere;
     }
 
     .start-links small {
@@ -1249,6 +1299,23 @@ footer {
 
     .footer-layout p {
         display: none;
+    }
+}
+
+@media (max-width: 400px) {
+    .eyebrow {
+        gap: 0;
+        font-size: 10px;
+        letter-spacing: 0.06em;
+        white-space: nowrap;
+    }
+
+    .eyebrow span {
+        display: none;
+    }
+
+    .hero-facts dd {
+        font-size: 11px;
     }
 }
 
