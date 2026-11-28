@@ -8,6 +8,13 @@
     "display": "standalone",
     "background_color": "#f7f1f5",
     "theme_color": "#08111f",
+    "launch_handler": {
+        "client_mode": [
+            "navigate-existing",
+            "auto"
+        ]
+    },
+    "handle_links": "preferred",
     "icons": [
         {
             "src": "/pwa-192.png",
