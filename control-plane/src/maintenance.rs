@@ -95,6 +95,9 @@ pub(crate) async fn run(env: &Env) -> Result<()> {
                        AND NOT EXISTS (
                            SELECT 1 FROM vfs_put_receipts WHERE intent_id = intent.id
                        )
+                       AND NOT EXISTS (
+                           SELECT 1 FROM vfs_put_delete_tasks WHERE id = intent.id
+                       )
                      ORDER BY intent.expires_at
                      LIMIT ?3
                      ON CONFLICT(id) DO NOTHING",

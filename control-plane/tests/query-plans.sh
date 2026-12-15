@@ -27,6 +27,47 @@ assert_uses_index() {
   fi
 }
 
+# Exercise the actual maintenance statement so a missing filter before LIMIT
+# cannot be masked by ON CONFLICT silently skipping the same batch every run.
+enqueue_put_tasks=$(sed -n '/"INSERT INTO vfs_put_delete_tasks (/,/ON CONFLICT(id) DO NOTHING"/ {
+  s/.*"INSERT/INSERT/
+  s/",$//
+  p
+}' "$repository_root/control-plane/src/maintenance.rs")
+
+batch_sizes=$(sqlite3 -bail :memory: <<SQL
+CREATE TABLE driver_instances (id TEXT PRIMARY KEY, revision INTEGER);
+CREATE TABLE vfs_put_intents (id TEXT PRIMARY KEY, driver_id TEXT, state TEXT, expires_at INTEGER);
+CREATE TABLE vfs_put_upload_evidence (intent_id TEXT PRIMARY KEY, commit_sha256 TEXT, verified_at INTEGER);
+CREATE TABLE vfs_put_receipts (intent_id TEXT PRIMARY KEY);
+CREATE TABLE vfs_put_delete_tasks (
+  id TEXT PRIMARY KEY, driver_revision INTEGER, evidence_sha256 TEXT,
+  delete_after INTEGER, created_at INTEGER, updated_at INTEGER
+);
+INSERT INTO driver_instances VALUES ('driver', 1);
+WITH RECURSIVE ids(n) AS (VALUES (1) UNION ALL SELECT n + 1 FROM ids WHERE n < 251)
+INSERT INTO vfs_put_intents
+SELECT n, 'driver', CASE WHEN n % 2 THEN 'expired' ELSE 'abandoned' END, n FROM ids;
+INSERT INTO vfs_put_upload_evidence SELECT id, 'digest', 1 FROM vfs_put_intents;
+
+.parameter set ?1 86400
+.parameter set ?2 1000
+.parameter set ?3 250
+$enqueue_put_tasks;
+SELECT changes();
+$enqueue_put_tasks;
+SELECT changes();
+SQL
+)
+if [[ $batch_sizes != $'250\n1' ]]; then
+  echo "expected put cleanup batches of 250 and 1, got $batch_sizes" >&2
+  exit 1
+fi
+
+assert_uses_index put-cleanup-enqueue \
+  "SEARCH vfs_put_delete_tasks USING COVERING INDEX sqlite_autoindex_vfs_put_delete_tasks_1 (id=?)" \
+  "$enqueue_put_tasks"
+
 # Operator Activity must not scan retained terminal history.
 assert_uses_index activity-upload idx_vfs_put_intents_expiry \
   "SELECT id FROM vfs_put_intents
